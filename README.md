@@ -34,7 +34,7 @@ flowchart TD
    追加していないと、セッションからの push が 403 エラーになります。
 3. **構想と正典の初期化**
    新しいセッションで、`docs/prompts/chapter-session.md` の「構想のセッション」の依頼文を使います。
-   `/start-novel` が対話で構想を固め、初稿の設計書（題名と主人公、真相と時系列、情報開示の基準線）の承認を取ってから、`bible/`・`plot/`・`.claude/rules/style-genre.md`・`novel.config.json` を書き、この README の冒頭を作品の紹介に書き換えます。
+   `/start-novel` が対話で構想を固め (筋は `/develop-plot` の手順で、案を比べて書く前に点検しながら練る)、初稿の設計書（題名と主人公、真相と時系列、情報開示の基準線）の承認を取ってから、`bible/`・`plot/`・`.claude/rules/style-genre.md`・`novel.config.json` を書き、この README の冒頭を作品の紹介に書き換えます。
 4. **第 1 章**
    新しいセッションで「章の執筆のセッション」の依頼文を使います。`/write-chapter 1` が場面設計を示し、合意のあとで本文を書き、別のエージェントで点検し、記録を更新して push します。
    最初の push のあと、Claude が原稿の閲覧ページ（Artifact）を作り、URL を `novel.config.json` に書き戻します。
@@ -47,7 +47,8 @@ flowchart TD
    note への公開は `/note-export`（入稿用テキストの書き出し）と `/note-publish`（下書き保存、確認後に予約・公開）で行います。
    公開前に通しで読んでもらう一冊は `/build-book` で作ります。
 
-構成を大きく直すときは、`/start-revision` で改稿用のブランチと設計文書を用意します。
+執筆の途中で、まだ書いていない章の筋を組み替えるときは `/develop-plot` を使います。
+書き終えた章まで含めて構成を大きく直すときは、`/start-revision` で改稿用のブランチと設計文書を用意します。
 
 ### 作業する環境
 
@@ -95,7 +96,7 @@ flowchart LR
 └── .claude/
     ├── rules/                style-base.md（土台）・style-genre.md（ジャンル）
     ├── skills/               スキル（下の表）
-    └── agents/               continuity-checker
+    └── agents/               continuity-checker (本文の点検)・plot-reviewer (書く前のプロットの点検)
 ```
 
 ## スキル
@@ -103,6 +104,7 @@ flowchart LR
 | スキル | 使う場面 |
 | :-- | :-- |
 | `/start-novel` | 新作の最初に 1 回。構想の対話 → 初稿の設計書の承認 → 正典の初期化 |
+| `/develop-plot [範囲]` | プロットを練る。案を 3 つ出して比べ、構成の型で山場と転機を確かめ、書く前に別のエージェントで穴を点検し、設計書と正典に反映する |
 | `/write-chapter <章番号>` | 章を書く。設計 → 執筆 → 字数の実測 → 独立点検 → 記録の更新 → push |
 | `/polish <ファイル>` | 推敲。指摘を行番号つきで示し、選んだものだけ反映する |
 | `/continuity-check [範囲]` | 既刊章と正典の矛盾、未回収の伏線を、別のエージェントで洗い出す |

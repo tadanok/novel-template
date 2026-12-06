@@ -85,6 +85,7 @@
 | スキル | 用途 |
 | :-- | :-- |
 | `/start-novel` | 構想の対話から正典を初期化する（新作の最初に 1 回） |
+| `/develop-plot [範囲]` | プロットを練る (案の比較、構成の型での確認、書く前の点検、設計書と正典への反映) |
 | `/write-chapter <章番号>` | 章を執筆し、独立点検と記録の更新まで行う |
 | `/polish <ファイル>` | 原稿を文体チェックリストで推敲する |
 | `/continuity-check [範囲]` | 既刊章と正典の矛盾、未回収の伏線を洗い出す |
@@ -93,7 +94,8 @@
 | `/note-export <章番号>` | 章を note 入稿用のテキストに書き出す |
 | `/note-publish <章番号>` | 書き出したテキストを note に下書き保存し、確認後に予約・公開する |
 
-点検用のエージェント `continuity-checker` は、`/write-chapter` と `/continuity-check` が起動する。
+点検用のエージェントは 2 つある。`continuity-checker` は書いた本文と正典を照合し、`/write-chapter` と `/continuity-check` が起動する。
+`plot-reviewer` は書く前のプロットを点検し、`/develop-plot` が起動する。
 
 ## 原稿閲覧ページ
 
