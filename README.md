@@ -17,12 +17,13 @@ Claude と一緒に長編小説を書くための、GitHub のテンプレート
 ```mermaid
 flowchart TD
   A["1. テンプレートから<br>新しいリポジトリを作る"] --> B["2. Claude の GitHub App の<br>アクセス先を確かめる"]
-  B --> C["3. /start-novel で構想を対話し<br>設計書の承認 → 正典と文体を初期化"]
+  B --> C["3. /start-novel で構想を対話<br>(筋は /develop-plot で練る)<br>設計書の承認 → 正典と文体を初期化"]
   C --> D["4. 第 1 章：/write-chapter 1<br>閲覧ページを初めて公開"]
   D --> E["5. 推敲と原稿チェック"]
   E --> F["6. 以降は 1 章 1 セッション"]
   F --> G["7. 公開：/note-export → /note-publish<br>私家版：/build-book"]
-  F -. 構成を直すとき .-> H["/start-revision"]
+  F -. まだ書いていない章の<br>筋を組み替えるとき .-> P["/develop-plot"]
+  F -. 書き終えた章まで<br>構成を直すとき .-> H["/start-revision"]
 ```
 
 1. **テンプレートから作る**
@@ -57,6 +58,22 @@ flowchart TD
 
 補足：Mac の手元のファイルで直接作業したいときは、リポジトリを clone して VS Code の Claude Code からも同じスキルを使えます。
 その場合は、作業の前に `git pull`、終わったら push して、デスクトップ アプリのセッションと食い違わないようにします（[運用](docs/operations.md)の「Mac で直接作業するとき」）。
+
+## プロットを練る流れ
+
+`/develop-plot` は、新作の構想の途中 (`/start-novel` の中) と、執筆の途中でまだ書いていない章の筋を組み替えるときに使います。
+練った本人のセッションでは見落としが起きるので、書く前の点検は別のエージェント (plot-reviewer) が行います。
+
+```mermaid
+flowchart LR
+  A[正典と設計書を読む] --> B[練る対象と<br>変えないものを確認]
+  B --> C[案を 3 つ出して比べる<br>→ 選ぶ]
+  C --> D[構成の型で<br>山場と転機の位置を確認]
+  D --> E[plot-reviewer<br>で書く前に点検]
+  E --> F[指摘から<br>直すものを選ぶ]
+  F --> G[設計書と正典に反映]
+  G --> H[commit・push]
+```
 
 ## 1 章の流れ
 
